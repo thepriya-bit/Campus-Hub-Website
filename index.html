@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>CampusPulse — Assam Kaziranga University</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+  <div class="nav-logo">
+    <img src="KUlogo.png" alt="KU logo">
+  </div>
+
+  <ul class="nav-links">
+
+    <li>
+      <a href="#home-section">Home</a>
+    </li>
+
+    <li>
+      <a href="#notice-section">Notice Board</a>
+    </li>
+
+    <li>
+      <a href="#lostfound-section">Lost & Found</a>
+    </li>
+
+    <li>
+      <a href="#schools-section">Schools</a>
+    </li>
+
+  </ul>
+
+  <div class="nav-badge">
+    AKU · Campus
+  </div>
+
+</nav>
+
+<!-- HOME SECTION -->
+
+<section id="home-section">
+
+  <div class="home-hero">
+
+    <div class="hero-tag">
+      Assam Kaziranga University
+    </div>
+
+    <h1 class="hero-title">
+      Campus <span>Hub</span>
+    </h1>
+
+    <p class="hero-sub">
+      Your university. Live. In one place.
+    </p>
+
+    <p class="hero-tagline">
+      Lost items, upcoming events, school opportunities — everything happening on campus, all in one place. Posted by students, for students.
+    </p>
+
+    <div class="quick-cards">
+
+      <div class="quick-card"
+      onclick="document.getElementById('notice-section').scrollIntoView({behavior:'smooth'})">
+
+        <div class="quick-card-icon">
+          <i class="ti ti-speakerphone"></i>
+        </div>
+
+        <div class="quick-card-name">
+          Notice Board
+        </div>
+
+        <div class="quick-card-count" id="home-count-notices">
+          loading…
+        </div>
+
+      </div>
+
+      <div class="quick-card"
+      onclick="document.getElementById('lostfound-section').scrollIntoView({behavior:'smooth'})">
+
+        <div class="quick-card-icon">
+          <i class="ti ti-search"></i>
+        </div>
+
+        <div class="quick-card-name">
+          Lost and Found
+        </div>
+
+        <div class="quick-card-count" id="home-count-lf">
+          loading…
+        </div>
+
+      </div>
+
+      <div class="quick-card"
+      onclick="document.getElementById('schools-section').scrollIntoView({behavior:'smooth'})">
+
+        <div class="quick-card-icon">
+          <i class="ti ti-building"></i>
+        </div>
+
+        <div class="quick-card-name">
+          Schools Hub
+        </div>
+
+        <div class="quick-card-count">
+          8 schools
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- LIVE STATS -->
+
+    <div class="stats-row">
+
+      <div class="stat-cell">
+
+        <div class="stat-num">
+          <span class="counter" data-target="8">0</span>
+          <span class="accent"></span>
+        </div>
+
+        <div class="stat-label">
+          Active Schools
+        </div>
+
+      </div>
+
+      <div class="stat-cell">
+
+        <div class="stat-num">
+          <span class="counter" data-target="25">0</span>
+          <span class="accent">+</span>
+        </div>
+
+        <div class="stat-label">
+          Student Posts
+        </div>
+
+      </div>
+
+      <div class="stat-cell">
+
+        <div class="stat-num">
+          <span class="counter" data-target="10">0</span>
+          <span class="accent">+</span>
+        </div>
+
+        <div class="stat-label">
+          Events Hosted
+        </div>
+
+      </div>
+
+      <div class="stat-cell">
+
+        <div class="stat-num">
+          <span class="counter" data-target="20">0</span>
+          <span class="accent">+</span>
+        </div>
+
+        <div class="stat-label">
+          Lost Items Resolved
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- NOTICE BOARD -->
+
+<section id="notice-section">
+
+  <!-- TOP HERO -->
+
+  <div class="notice-hero">
+
+    <div>
+
+      <h1 class="notice-title">
+        Campus Notice Board
+      </h1>
+
+    </div>
+
+    <button class="btn-primary" onclick="openModal('modal-notice')">
+      <i class="ti ti-plus"></i>
+      Post Notice
+    </button>
+
+  </div>
+
+  <!-- URGENT BANNER -->
+
+  <div class="urgent-banner">
+
+    <span class="urgent-dot"></span>
+
+    Mid Semester Exam Schedule Released · Seminar Hall Reporting at 10 AM
+
+  </div>
+
+  <!-- FILTERS -->
+
+  <div class="filter-bar" id="filter-notices">
+
+    <button class="filter-btn active" onclick="filterNotices('all',this)">
+      All
+    </button>
+
+    <button class="filter-btn" onclick="filterNotices('event',this)">
+      Events
+    </button>
+
+    <button class="filter-btn" onclick="filterNotices('exam',this)">
+      Exams
+    </button>
+
+    <button class="filter-btn" onclick="filterNotices('general',this)">
+      General
+    </button>
+
+  </div>
+
+  <!-- MAIN LAYOUT -->
+
+  <div class="notice-layout">
+
+    <!-- LEFT COLUMN -->
+
+    <div class="notice-sidebar">
+
+      <!-- UPCOMING EVENTS -->
+
+      <div class="sidebar-card">
+
+        <div class="sidebar-title">
+          Upcoming Events
+        </div>
+
+        <div class="sidebar-item">
+          Hackathon · Sept 22
+        </div>
+
+        <div class="sidebar-item">
+          Tech Fest · Oct 01
+        </div>
+
+        <div class="sidebar-item">
+          AI Workshop · Oct 05
+        </div>
+
+      </div>
+
+      <!-- CAMPUS ACTIVITY -->
+
+      <div class="sidebar-card">
+
+        <div class="sidebar-title">
+          Campus Activity
+        </div>
+
+        <div class="mini-stat">
+          <span>24</span> Notices
+        </div>
+
+        <div class="mini-stat">
+          <span>12</span> Clubs Active
+        </div>
+
+        <div class="mini-stat">
+          <span>08</span> Hackathons
+        </div>
+
+      </div>
+
+      <!-- TRENDING TAGS -->
+
+      <div class="sidebar-card">
+
+        <div class="sidebar-title">
+          Trending Tags
+        </div>
+
+        <div class="tag-wrap">
+
+          <span class="mini-tag">#Hackathon</span>
+
+          <span class="mini-tag">#Placements</span>
+
+          <span class="mini-tag">#Workshop</span>
+
+          <span class="mini-tag">#AI</span>
+
+          <span class="mini-tag">#Sports</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+
+    <div class="notice-feed">
+
+      <div class="cards-grid" id="notices-grid"></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- LOST & FOUND -->
+
+<section id="lostfound-section">
+
+  <div class="page-header">
+
+    <div>
+
+      <div class="page-header-tag">
+        Campus Lost & Found
+      </div>
+
+      <div class="page-header-title">
+        Lost and Found Desk
+      </div>
+
+      <div class="page-header-sub">
+        Report a lost item or browse found ones
+      </div>
+
+    </div>
+
+    <button class="btn-primary" onclick="openModal('modal-lf')">
+      <i class="ti ti-plus"></i> Report Item
+    </button>
+
+  </div>
+
+  <div class="filter-bar" id="filter-lf">
+
+    <button class="filter-btn active" onclick="filterLF('all',this)">
+      All
+    </button>
+
+    <button class="filter-btn" onclick="filterLF('lost',this)">
+      Lost
+    </button>
+
+    <button class="filter-btn" onclick="filterLF('found',this)">
+      Found
+    </button>
+
+  </div>
+
+  <div class="cards-grid" id="lf-grid"></div>
+
+</section>
+
+<!-- SCHOOLS HUB -->
+
+<section id="schools-section">
+
+  <div class="page-header">
+
+    <div>
+
+      <div class="page-header-tag">
+        Assam Kaziranga University
+      </div>
+
+      <div class="page-header-title">
+        Schools Hub
+      </div>
+
+      <div class="page-header-sub">
+        Select a school to explore and post opportunities
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="schools-grid" id="schools-grid"></div>
+
+</section>
+
+<!-- SCHOOL DETAIL
+     FIX 1: display:none by default — this is why the filter buttons were
+             stacking/showing even when no school was selected.
+             JS will set display:block when a school card is clicked.
+     FIX 2: filter-bar gets display:flex inline as a safety fallback
+             so buttons always stay in a row regardless of style.css. -->
+
+<section id="school-detail-section" style="display:none;">
+
+  <div class="school-detail-header" id="school-detail-header"></div>
+
+  <div class="filter-bar" id="filter-opps" style="display:flex; flex-wrap:wrap; gap:6px;">
+
+    <button class="filter-btn active" onclick="filterOpps('all',this)">
+      All
+    </button>
+
+    <button class="filter-btn" onclick="filterOpps('hackathon',this)">
+      Hackathons
+    </button>
+
+    <button class="filter-btn" onclick="filterOpps('internship',this)">
+      Internships
+    </button>
+
+    <button class="filter-btn" onclick="filterOpps('event',this)">
+      Events
+    </button>
+
+    <button class="filter-btn" onclick="filterOpps('volunteer',this)">
+      Volunteer
+    </button>
+
+  </div>
+
+  <div class="cards-grid" id="opps-grid"></div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+
+  <span class="footer-text">
+    <span class="live-dot"></span>
+    CampusPulse v1.0
+  </span>
+
+  <span class="footer-text">
+    Assam Kaziranga University
+  </span>
+
+</footer>
+
+<!-- ══════════ MODAL: NOTICE ══════════ -->
+
+<div class="modal-overlay" id="modal-notice" onclick="overlayClose(event,'modal-notice')">
+
+  <div class="modal">
+
+    <div class="modal-header">
+
+      <div class="modal-title">Post a Notice</div>
+
+      <button class="modal-close" onclick="closeModal('modal-notice')">
+        <i class="ti ti-x"></i>
+      </button>
+
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Title *</label>
+      <input class="form-input" id="n-title" placeholder="e.g. Annual Tech Fest 2025" maxlength="100">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Description *</label>
+      <textarea class="form-textarea" id="n-desc" placeholder="What's happening? Include date, venue, and any instructions…"></textarea>
+    </div>
+
+    <div class="form-row">
+
+      <div class="form-group">
+        <label class="form-label">Type</label>
+        <select class="form-select" id="n-type">
+          <option value="general">General</option>
+          <option value="event">Event</option>
+          <option value="exam">Exam</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Date</label>
+        <input class="form-input" id="n-date" type="date">
+      </div>
+
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Posted By</label>
+      <input class="form-input" id="n-by" placeholder="e.g. Dean's Office, NSS Unit">
+    </div>
+
+    <label class="form-check">
+      <input type="checkbox" id="n-urgent"> Mark as Urgent
+    </label>
+
+    <br>
+
+    <button class="btn-primary form-btn-full" onclick="submitNotice()">
+      <i class="ti ti-send"></i> Post Notice
+    </button>
+
+  </div>
+
+</div>
+
+<!-- ══════════ MODAL: LOST & FOUND ══════════ -->
+
+<div class="modal-overlay" id="modal-lf" onclick="overlayClose(event,'modal-lf')">
+
+  <div class="modal">
+
+    <div class="modal-header">
+
+      <div class="modal-title">Report an Item</div>
+
+      <button class="modal-close" onclick="closeModal('modal-lf')">
+        <i class="ti ti-x"></i>
+      </button>
+
+    </div>
+
+    <div class="form-toggle">
+      <button class="form-toggle-btn active" id="lft-lost"  onclick="setLFType('lost')">🔴 I Lost Something</button>
+      <button class="form-toggle-btn"        id="lft-found" onclick="setLFType('found')">🟢 I Found Something</button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Item Name *</label>
+      <input class="form-input" id="lf-item" placeholder="e.g. Blue Water Bottle, ID Card, Laptop Bag">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <textarea class="form-textarea" id="lf-desc" placeholder="Colour, brand, any identifying marks…" style="min-height:60px"></textarea>
+    </div>
+
+    <div class="form-row">
+
+      <div class="form-group">
+        <label class="form-label">Location</label>
+        <input class="form-input" id="lf-location" placeholder="e.g. Library, Lab 3, Canteen">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Date</label>
+        <input class="form-input" id="lf-date" type="date">
+      </div>
+
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Contact (Phone / Email)</label>
+      <input class="form-input" id="lf-contact" placeholder="How should someone reach you?">
+    </div>
+
+    <button class="btn-primary form-btn-full" onclick="submitLF()">
+      <i class="ti ti-send"></i> Submit Report
+    </button>
+
+  </div>
+
+</div>
+
+<!-- ══════════ MODAL: OPPORTUNITY ══════════ -->
+
+<div class="modal-overlay" id="modal-opp" onclick="overlayClose(event,'modal-opp')">
+
+  <div class="modal">
+
+    <div class="modal-header">
+
+      <div class="modal-title">Post an Opportunity</div>
+
+      <button class="modal-close" onclick="closeModal('modal-opp')">
+        <i class="ti ti-x"></i>
+      </button>
+
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Title *</label>
+      <input class="form-input" id="o-title" placeholder="e.g. Smart India Hackathon 2025">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Description *</label>
+      <textarea class="form-textarea" id="o-desc" placeholder="What is this about? What are participants expected to do?"></textarea>
+    </div>
+
+    <div class="form-row">
+
+      <div class="form-group">
+        <label class="form-label">Type</label>
+        <select class="form-select" id="o-type">
+          <option value="hackathon">Hackathon</option>
+          <option value="internship">Internship</option>
+          <option value="event">Event</option>
+          <option value="volunteer">Volunteer</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Seats Available</label>
+        <input class="form-input" id="o-seats" type="number" placeholder="e.g. 5" min="1">
+      </div>
+
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Skills Required (comma-separated)</label>
+      <input class="form-input" id="o-skills" placeholder="e.g. Python, React, Public Speaking">
+    </div>
+
+    <div class="form-row">
+
+      <div class="form-group">
+        <label class="form-label">Application Deadline</label>
+        <input class="form-input" id="o-deadline" type="date">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Contact</label>
+        <input class="form-input" id="o-contact" placeholder="Email or phone">
+      </div>
+
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Posted By</label>
+      <input class="form-input" id="o-by" placeholder="Your name or department">
+    </div>
+
+    <button class="btn-primary form-btn-full" onclick="submitOpp()">
+      <i class="ti ti-send"></i> Post Opportunity
+    </button>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
