@@ -49,9 +49,13 @@
 
   </ul>
 
-  <div class="nav-badge">
-    AKU · Campus
-  </div>
+  <button class="creator-btn"
+onclick="openModal('creator-modal')">
+
+    <i class="ti ti-user"></i>
+    Contact Creator
+
+</button>
 
 </nav>
 
@@ -66,7 +70,7 @@
     </div>
 
     <h1 class="hero-title">
-      Campus <span>Hub</span>
+      Campus <span>Pulse</span>
     </h1>
 
     <p class="hero-sub">
@@ -463,9 +467,14 @@
     CampusPulse v1.0
   </span>
 
-  <span class="footer-text">
-    Assam Kaziranga University
-  </span>
+<a
+href="https://www.kzu.ac.in/"
+target="_blank"
+class="footer-link">
+
+  Assam Kaziranga University
+
+</a>
 
 </footer>
 
@@ -662,6 +671,56 @@
     <button class="btn-primary form-btn-full" onclick="submitOpp()">
       <i class="ti ti-send"></i> Post Opportunity
     </button>
+
+  </div>
+
+</div>
+<!-- CREATOR MODAL -->
+
+<div class="modal-overlay"
+id="creator-modal"
+onclick="overlayClose(event,'creator-modal')">
+
+  <div class="creator-card">
+
+    <button class="creator-close"
+    onclick="closeModal('creator-modal')">
+
+      <i class="ti ti-x"></i>
+
+    </button>
+
+    <img
+    src="priya.jpeg"
+    class="creator-img">
+
+    <div class="creator-name">
+      Priya Saikia
+    </div>
+
+    <div class="creator-role">
+      CSE Student • AKU
+    </div>
+
+   <a
+href="https://github.com/thepriya-bit"
+target="_blank"
+class="creator-link">
+
+  <i class="ti ti-brand-github"></i>
+  GitHub
+
+</a>
+
+    <a
+    href="https://www.linkedin.com/in/priya-saikia/"
+    target="_blank"
+    class="creator-link">
+
+      <i class="ti ti-brand-linkedin"></i>
+      LinkedIn
+
+    </a>
 
   </div>
 
